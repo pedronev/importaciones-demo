@@ -1,0 +1,28 @@
+/* Estilos compartidos del cascarón */
+#toast {
+  position: fixed; left: 50%; bottom: 28px; z-index: 60;
+  transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+[data-card] { cursor: pointer; }
+.dragging { opacity: .45; }
+.drop-target { outline: 1px dashed #1F4A3A; outline-offset: 2px; }
+
+#preview-page article { box-shadow: 0 18px 50px rgba(0,0,0,.14); }
+
+/* Impresión del dossier en A4 */
+@media print {
+  @page { size: A4; margin: 0; }
+  html, body { background: #fff !important; }
+  .no-print { display: none !important; }
+  #pages { display: block !important; padding: 0 !important; max-width: none !important; }
+  #pages > article {
+    width: 210mm !important; height: 297mm !important; aspect-ratio: auto !important;
+    box-shadow: none !important; margin: 0 !important;
+    break-after: page; page-break-after: always;
+  }
+  #pages > article:last-child { break-after: auto; page-break-after: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

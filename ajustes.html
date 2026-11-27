@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajustes · LOGO</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/tw.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body class="bg-paper font-sans text-ink antialiased">
+
+<aside id="sidebar" data-active="ajustes"></aside>
+
+
+<main id="main" class="lg:pl-60">
+  <div class="mx-auto w-full max-w-[1180px] px-4 sm:px-8 lg:px-10 py-8 lg:py-12">
+    <section id="header">
+      <h1 class="text-[28px] font-semibold tracking-tight">Ajustes</h1>
+      <p class="mt-1 text-[13px] text-muted">Valores que usa el tarificador para calcular el precio final en España.</p>
+      <div id="tabs" class="mt-8 flex gap-7 border-b border-line text-[13.5px]">
+        <button data-tab="tarifas" class="tab -mb-px border-b-2 border-ink pb-3 font-medium">Tarifas</button>
+        <button data-tab="honorarios" class="tab -mb-px border-b-2 border-transparent pb-3 text-muted hover:text-ink">Honorarios</button>
+        <button data-tab="conexiones" class="tab -mb-px border-b-2 border-transparent pb-3 text-muted hover:text-ink">Conexiones</button>
+      </div>
+    </section>
+
+    <div id="panel-tarifas" class="panel mt-10 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-10 lg:gap-14">
+      <section id="tarifas">
+        <div class="flex items-end justify-between">
+          <div>
+            <h2 class="text-[15px] font-semibold">Costes fijos</h2>
+            <p class="mt-1 text-[12.5px] text-muted">Haz clic en un importe para editarlo. Se aplica a presupuestos nuevos.</p>
+          </div>
+          <button data-save class="hidden sm:inline-flex rounded-md bg-forest px-4 py-2 text-[13px] font-medium text-white hover:bg-forest-dark">Guardar cambios</button>
+        </div>
+
+        <div class="mt-6 text-[13.5px]">
+          <div class="grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_140px_130px] border-b border-line pb-2 text-[11.5px] uppercase tracking-[0.08em] text-muted">
+            <span>Concepto</span><span class="hidden sm:block">Última edición</span><span class="text-right">Importe</span>
+          </div>
+
+          <p class="pt-6 pb-2 text-[12px] font-medium text-muted">Transporte · por zona de origen</p>
+          <div class="group grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_140px_130px] items-center border-b border-line/70 py-3">
+            <span class="pl-4">Sur de Alemania <span class="text-muted text-[12px]">· Múnich, Stuttgart</span></span>
+            <span data-edited class="hidden sm:block text-[12px] text-muted">14/10/2026</span>
+            <label class="flex items-center justify-end gap-2"><i class="fa-solid fa-pen text-[10px] text-muted opacity-0 group-hover:opacity-100"></i><input data-fee value="1.150 €" class="w-24 rounded bg-transparent px-1.5 py-0.5 text-right tabular-nums hover:bg-soft focus:bg-white focus:outline-none focus:ring-1 focus:ring-forest"></label>
+          </div>
+          <div class="group grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_140px_130px] items-center border-b border-line/70 py-3">
+            <span class="pl-4">Centro <span class="text-muted text-[12px]">· Frankfurt, Colonia</span></span>
+            <span data-edited class="hidden sm:block text-[12px] text-muted">14/10/2026</span>
+            <label class="flex items-center justify-end gap-2"><i class="fa-solid fa-pen text-[10px] text-muted opacity-0 group-hover:opacity-100"></i><input data-fee value="1.050 €" class="w-24 rounded bg-transparent px-1.5 py-0.5 text-right tabular-nums hover:bg-soft focus:bg-white focus:outline-none focus:ring-1 focus:ring-forest"></label>
+          </div>
+          <div class="group grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_140px_130px] items-center border-b border-line py-3">
+            <span class="pl-4">Norte <span class="text-muted text-[12px]">· Hamburgo, Berlín</span></span>
+            <span data-edited class="hidden sm:block text-[12px] text-muted">14/10/2026</span>
+            <label class="flex items-center justify-end gap-2"><i class="fa-solid fa-pen text-[10px] text-muted opacity-0 group-hover:opacity-100"></i><input data-fee value="1.250 €" class="w-24 rounded bg-transparent px-1.5 py-0.5 text-right tabular-nums hover:bg-soft focus:bg-white focus:outline-none focus:ring-1 focus:ring-forest"></label>
+          </div>
+
+          <p class="pt-8 pb-2 text-[12px] font-medium text-muted">Trámites</p>
+          <div class="group grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_140px_130px] items-center border-b border-line/70 py-3">
+            <span>ITV de importación</span><span data-edited class="hidden sm:block text-[12px] text-muted">02/01/2026</span>
+            <label class="flex items-center justify-end gap-2"><i class="fa-solid fa-pen text-[10px] text-muted opacity-0 group-hover:opacity-100"></i><input data-fee value="110 €" class="w-24 rounded bg-transparent px-1.5 py-0.5 text-right tabular-nums hover:bg-soft focus:bg-white focus:outline-none focus:ring-1 focus:ring-forest"></label>
+          </div>
+          <div class="group grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_140px_130px] items-center border-b border-line/70 py-3">
+            <span>Ficha técnica / COC</span><span data-edited class="hidden sm:block text-[12px] text-muted">02/01/2026</span>
+            <label class="flex items-center justify-end gap-2"><i class="fa-solid fa-pen text-[10px] text-muted opacity-0 group-hover:opacity-100"></i><input data-fee value="180 €" class="w-24 rounded bg-transparent px-1.5 py-0.5 text-right tabular-nums hover:bg-soft focus:bg-white focus:outline-none focus:ring-1 focus:ring-forest"></label>
+          </div>
+          <div class="group grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_140px_130px] items-center border-b border-line/70 py-3">
+            <span>Tasa DGT y placas</span><span data-edited class="hidden sm:block text-[12px] text-muted">02/01/2026</span>
+            <label class="flex items-center justify-end gap-2"><i class="fa-solid fa-pen text-[10px] text-muted opacity-0 group-hover:opacity-100"></i><input data-fee value="120 €" class="w-24 rounded bg-transparent px-1.5 py-0.5 text-right tabular-nums hover:bg-soft focus:bg-white focus:outline-none focus:ring-1 focus:ring-forest"></label>
+          </div>
+          <div class="group grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_140px_130px] items-center border-b border-line py-3">
+            <span>Gestoría</span><span data-edited class="hidden sm:block text-[12px] text-muted">02/01/2026</span>
+            <label class="flex items-center justify-end gap-2"><i class="fa-solid fa-pen text-[10px] text-muted opacity-0 group-hover:opacity-100"></i><input data-fee value="250 €" class="w-24 rounded bg-transparent px-1.5 py-0.5 text-right tabular-nums hover:bg-soft focus:bg-white focus:outline-none focus:ring-1 focus:ring-forest"></label>
+          </div>
+        </div>
+
+        <p id="fiscal-note" class="mt-6 flex items-center gap-2 text-[12.5px] text-muted"><i class="fa-solid fa-circle-check text-[11px] text-forest"></i>Tablas fiscales de Hacienda 2026 · actualizadas el 02/01/2026</p>
+      </section>
+
+      <aside class="space-y-10">
+        <section id="honorarios-preview">
+          <div class="flex items-center justify-between">
+            <h2 class="text-[13px] font-medium">Honorarios</h2>
+            <a href="#" data-goto="honorarios" class="text-[12px] text-muted hover:text-ink">Editar<i class="fa-solid fa-arrow-right ml-1.5 text-[9px]"></i></a>
+          </div>
+          <div class="mt-4 rounded-lg border border-line bg-white p-5 text-[13px]">
+            <label class="flex items-start gap-3">
+              <span class="mt-0.5 grid h-4 w-4 place-items-center rounded-full border-2 border-forest"><span class="h-1.5 w-1.5 rounded-full bg-forest"></span></span>
+              <span class="flex-1"><span class="font-medium">Fijo por coche</span><span class="block text-[12px] text-muted">Importe único por vehículo</span></span>
+              <span class="font-medium tabular-nums">3.500 €</span>
+            </label>
+            <div class="my-4 h-px bg-line"></div>
+            <label class="flex items-start gap-3 text-muted">
+              <span class="mt-0.5 h-4 w-4 rounded-full border border-line"></span>
+              <span class="flex-1"><span class="font-medium text-ink/80">% sobre el precio</span><span class="block text-[12px]">Por tramos de precio en Alemania</span></span>
+            </label>
+            <dl class="mt-3 ml-7 space-y-1.5 text-[12px] text-muted">
+              <div class="flex justify-between"><dt>Hasta 60.000 €</dt><dd class="tabular-nums">5 %</dd></div>
+              <div class="flex justify-between"><dt>60.000 – 120.000 €</dt><dd class="tabular-nums">4 %</dd></div>
+              <div class="flex justify-between"><dt>Más de 120.000 €</dt><dd class="tabular-nums">3 %</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section id="conexiones-preview">
+          <div class="flex items-center justify-between">
+            <h2 class="text-[13px] font-medium">Conexiones</h2>
+            <a href="#" data-goto="conexiones" class="text-[12px] text-muted hover:text-ink">Gestionar<i class="fa-solid fa-arrow-right ml-1.5 text-[9px]"></i></a>
+          </div>
+          <ul class="mt-4 divide-y divide-line border-y border-line text-[13px]">
+            <li class="flex items-center justify-between py-3"><span>Zoho CRM</span><span class="flex items-center gap-2 text-[12.5px] text-muted"><span class="h-1.5 w-1.5 rounded-full bg-forest"></span>Conectado</span></li>
+            <li class="flex items-center justify-between py-3"><span>Mobile.de</span><span class="flex items-center gap-2 text-[12.5px] text-muted"><span class="h-1.5 w-1.5 rounded-full bg-forest"></span>Conectado</span></li>
+            <li class="flex items-center justify-between py-3"><span>AutoScout24</span><span class="flex items-center gap-2 text-[12.5px] text-[#9A6B1F]"><span class="h-1.5 w-1.5 rounded-full bg-[#C9962E]"></span>Pendiente</span></li>
+          </ul>
+          <p class="mt-3 text-[12px] text-muted">AutoScout24 requiere confirmar la clave de API.</p>
+        </section>
+      </aside>
+    </div>
+  </div>
+</main>
+<script src="assets/pages/ajustes.js"></script>
+</body>
+</html>

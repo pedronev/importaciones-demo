@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detalle del coche · LOGO</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/tw.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body class="bg-paper font-sans text-ink antialiased">
+
+<aside id="sidebar" data-active="presupuestos"></aside>
+
+
+<main id="main" class="lg:pl-60">
+  <div class="mx-auto w-full max-w-[1320px] px-4 sm:px-8 lg:px-10 py-8 lg:py-10">
+
+    <section id="header" class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div>
+        <nav id="crumbs" class="flex flex-wrap items-center gap-2 text-[12.5px] text-muted"><a href="#" class="hover:text-ink">Solicitudes</a><i class="fa-solid fa-chevron-right text-[9px]"></i><a href="#" class="hover:text-ink">Javier Martínez</a><i class="fa-solid fa-chevron-right text-[9px]"></i><a href="#" class="hover:text-ink">Resultados</a><i class="fa-solid fa-chevron-right text-[9px]"></i><span class="text-ink">Porsche 911 Carrera S</span></nav>
+        <h1 id="car-title" class="mt-2 text-[26px] font-semibold tracking-tight">Porsche 911 Carrera S (992)</h1>
+        <p id="car-sub" class="mt-1 text-[13px] text-muted">2021 · 28.400 km · Múnich, DE · Mobile.de <span class="mx-2 text-line">|</span>Encaje <span class="font-semibold text-forest">94%</span> con la solicitud de Javier Martínez</p>
+      </div>
+      <div class="flex items-center gap-2 text-[13px]">
+        <button id="prev" class="rounded-md border border-line bg-white px-3 py-2 hover:bg-soft"><i class="fa-solid fa-chevron-left text-[10px] mr-1.5"></i>Anterior</button>
+        <button id="next" class="rounded-md border border-line bg-white px-3 py-2 hover:bg-soft">Siguiente<i class="fa-solid fa-chevron-right text-[10px] ml-1.5"></i></button>
+      </div>
+    </section>
+
+    <div id="content" class="mt-8 grid grid-cols-1 lg:grid-cols-[11fr_9fr] gap-8 items-start">
+
+      <div id="vehicle" class="min-w-0">
+        <section id="gallery">
+          <div class="relative aspect-[16/10] overflow-hidden rounded-lg bg-soft">
+            <img id="main-photo" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_6c59d3431f_56ce3fb8ca215460.png" alt="Porsche 911 Carrera S Gris Ágata" class="h-full w-full object-cover">
+            <span id="photo-count" class="absolute bottom-3 right-3 rounded bg-ink/75 px-2 py-1 text-[11.5px] text-white tabular-nums"><i class="fa-solid fa-camera mr-1.5 text-[10px]"></i>1 / 32</span>
+          </div>
+          <div id="thumbs" class="mt-3 grid grid-cols-5 gap-3">
+            <button class="thumb aspect-[4/3] overflow-hidden rounded-md ring-2 ring-forest ring-offset-2 ring-offset-paper"><img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_6c59d3431f_56ce3fb8ca215460.png" alt="Frontal" class="h-full w-full object-cover"></button>
+            <button class="thumb aspect-[4/3] overflow-hidden rounded-md opacity-80 hover:opacity-100"><img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_ee96968dab_63e808df24c90d3b.png" alt="Trasera" class="h-full w-full object-cover"></button>
+            <button class="thumb aspect-[4/3] overflow-hidden rounded-md opacity-80 hover:opacity-100"><img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_bf430c29f2_2278515a469bbc17.png" alt="Lateral" class="h-full w-full object-cover"></button>
+            <button class="thumb aspect-[4/3] overflow-hidden rounded-md opacity-80 hover:opacity-100"><img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_bf69a34ad7_760d8ae6cc24d96b.png" alt="Interior" class="h-full w-full object-cover"></button>
+            <button class="thumb aspect-[4/3] overflow-hidden rounded-md opacity-80 hover:opacity-100"><img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_89d69723f1_4bbb3cef95562855.png" alt="Llanta" class="h-full w-full object-cover"></button>
+          </div>
+        </section>
+
+        <section id="specs" class="mt-8">
+          <div class="flex items-center justify-between">
+            <h2 class="text-[15px] font-semibold">Datos del vehículo</h2>
+            <a href="#" id="original-link" data-soon class="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-forest hover:underline">Ver anuncio original en Mobile.de<i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
+          </div>
+          <dl id="specs-grid" class="mt-4 grid grid-cols-2 md:grid-cols-4 border-t border-l border-line text-[13px]">
+            <div class="border-b border-r border-line p-4"><dt class="text-[11.5px] text-muted">Primera matriculación</dt><dd class="mt-1 font-medium tabular-nums">03/2021</dd></div>
+            <div class="border-b border-r border-line p-4"><dt class="text-[11.5px] text-muted">Kilómetros</dt><dd class="mt-1 font-medium tabular-nums">28.400 km</dd></div>
+            <div class="border-b border-r border-line p-4"><dt class="text-[11.5px] text-muted">Potencia</dt><dd class="mt-1 font-medium tabular-nums">450 CV · 331 kW</dd></div>
+            <div class="border-b border-r border-line p-4"><dt class="text-[11.5px] text-muted">Cambio</dt><dd class="mt-1 font-medium">PDK 8 velocidades</dd></div>
+            <div class="border-b border-r border-line p-4"><dt class="text-[11.5px] text-muted">Combustible</dt><dd class="mt-1 font-medium">Gasolina</dd></div>
+            <div class="border-b border-r border-line p-4"><dt class="text-[11.5px] text-muted">Emisiones CO₂</dt><dd class="mt-1 font-medium tabular-nums">239 g/km <span class="font-normal text-muted">(WLTP)</span></dd></div>
+            <div class="border-b border-r border-line p-4"><dt class="text-[11.5px] text-muted">Color</dt><dd class="mt-1 font-medium flex items-center gap-2"><span class="h-3 w-3 rounded-full bg-[#5E6266]"></span>Gris Ágata met.</dd></div>
+            <div class="border-b border-r border-line p-4"><dt class="text-[11.5px] text-muted">Vendedor</dt><dd class="mt-1 font-medium">Porsche Zentrum München</dd></div>
+          </dl>
+        </section>
+
+        <section id="equipment" class="mt-8">
+          <div class="flex items-center justify-between">
+            <h2 class="text-[15px] font-semibold">Equipamiento destacado</h2>
+            <span id="eq-match" class="text-[12px] text-muted">Coincide con 2 de 2 extras deseados</span>
+          </div>
+          <ul id="eq-list" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-8 text-[13px]">
+            <li class="flex items-center gap-3 border-b border-line py-2.5"><i class="fa-solid fa-check text-[11px] text-forest"></i>Paquete Sport Chrono<span class="ml-auto rounded bg-forest-tint px-1.5 py-0.5 text-[10.5px] text-forest">Deseado</span></li>
+            <li class="flex items-center gap-3 border-b border-line py-2.5"><i class="fa-solid fa-check text-[11px] text-forest"></i>Techo solar eléctrico<span class="ml-auto rounded bg-forest-tint px-1.5 py-0.5 text-[10.5px] text-forest">Deseado</span></li>
+            <li class="flex items-center gap-3 border-b border-line py-2.5"><i class="fa-solid fa-check text-[11px] text-muted"></i>Escape deportivo</li>
+            <li class="flex items-center gap-3 border-b border-line py-2.5"><i class="fa-solid fa-check text-[11px] text-muted"></i>Asientos deportivos Plus, 14 vías</li>
+            <li class="flex items-center gap-3 border-b border-line py-2.5"><i class="fa-solid fa-check text-[11px] text-muted"></i>Faros LED Matrix con PDLS+</li>
+            <li class="flex items-center gap-3 border-b border-line py-2.5"><i class="fa-solid fa-check text-[11px] text-muted"></i>Eje trasero direccional</li>
+            <li class="flex items-center gap-3 border-b border-line py-2.5"><i class="fa-solid fa-check text-[11px] text-muted"></i>Sistema de sonido BOSE®</li>
+            <li class="flex items-center gap-3 border-b border-line py-2.5"><i class="fa-solid fa-check text-[11px] text-muted"></i>Elevación del eje delantero</li>
+          </ul>
+        </section>
+      </div>
+
+      <aside id="calculator" class="lg:sticky lg:top-8 rounded-lg border border-line bg-white">
+        <div class="flex items-center justify-between border-b border-line px-6 py-5">
+          <div>
+            <h2 class="text-[16px] font-semibold tracking-tight">Presupuesto de importación</h2>
+            <p class="mt-0.5 text-[12px] text-muted">Destino: Valencia · Cliente particular</p>
+          </div>
+          <span id="status-tag" class="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-2.5 py-0.5 text-[11.5px] text-muted"><span class="h-1.5 w-1.5 rounded-full bg-[#B4893A]"></span>Borrador</span>
+        </div>
+
+        <div id="lines" class="px-6 text-[13.5px]">
+          <div class="group flex items-center justify-between gap-4 border-b border-line/70 py-3">
+            <p>Precio del coche en Alemania</p>
+            <label class="flex items-center gap-2"><i class="fa-solid fa-pen text-[10px] text-muted opacity-0 transition group-hover:opacity-100"></i><input id="price" class="amt w-32 rounded bg-transparent px-1.5 py-0.5 text-right tabular-nums font-medium hover:bg-soft focus:bg-white focus:outline-none focus:ring-1 focus:ring-forest" value="112.900,00 €"></label>
+          </div>
+          <div class="group flex items-center justify-between gap-4 border-b border-line/70 py-3">
+            <div class="flex items-center gap-2 min-w-0">
+              <p class="whitespace-nowrap">IVA / régimen fiscal</p>
+              <div class="relative">
+                <select id="regime" class="appearance-none rounded border border-line bg-paper py-0.5 pl-2 pr-6 text-[12px] focus:outline-none focus:border-forest"><option value="rebu">REBU</option><option value="iva">IVA deducible</option></select>
+                <i class="fa-solid fa-chevron-down pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[8px] text-muted"></i>
+              </div>
+            </div>
+            <label class="flex items-center gap-2"><i class="fa-solid fa-pen text-[10px] text-muted opacity-0 transition group-hover:opacity-100"></i><input id="vat" class="amt w-32 rounded bg-transparent px-1.5 py-0.5 text-right tabular-nums hover:bg-soft focus:bg-white focus:outline-none focus:ring-1 focus:ring-forest" value="0,00 €"></label>
+          </div>
+          <div class="group flex items-start justify-between gap-4 border-b border-line/70 py-3">
+            <div class="min-w-0">
+              <p>Impuesto de matriculación (IEDMT)</p>
+              <p id="iedmt-tramo" class="mt-0.5 text-[11.5px] text-muted">Tramo ≥ 200 g/km · 14,75 %</p>
+              <p class="text-[11.5px] text-muted">Base: valor fiscal Hacienda × coef. antigüedad</p>
+            </div>
+            <label class="flex items-center gap-2 pt-0.5"><i class="fa-solid fa-pen text-[10px] text-muted opacity-0 transition group-hover:opacity-100"></i><input class="amt w-32 rounded bg-transparent px-1.5 py-0.5 text-right tabular-nums hover:bg-soft focus:bg-white focus:outline-none focus:ring-1 focus:ring-forest" value="9.110,00 €"></label>
+          </div>
+          <div class="group flex items-start justify-between gap-4 border-b border-line/70 py-3">
+            <div><p>Transporte Alemania → Valencia</p><p id="transport-sub" class="mt-0.5 text-[11.5px] text-muted">Zona Sur de Alemania · camión cerrado</p></div>
+            <label class="flex items-center gap-2 pt-0.5"><i class="fa-solid fa-pen text-[10px] text-muted opacity-0 transition group-hover:opacity-100"></i><input class="amt w-32 rounded bg-transparent px-1.5 py-0.5 text-right tabular-nums hover:bg-soft focus:bg-white focus:outline-none focus:ring-1 focus:ring-forest" value="1.150,00 €"></label>
+          </div>
+          <div class="group flex items-center justify-between gap-4 border-b border-line/70 py-3">
+            <p>ITV de importación</p>
+            <label class="flex items-center gap-2"><i class="fa-solid fa-pen text-[10px] text-muted opacity-0 transition group-hover:opacity-100"></i><input class="amt w-32 rounded bg-transparent px-1.5 py-0.5 text-right tabular-nums hover:bg-soft focus:bg-white focus:outline-none focus:ring-1 focus:ring-forest" value="110,00 €"></label>
+          </div>
+          <div class="group flex items-center justify-between gap-4 border-b border-line/70 py-3">
+            <p>Ficha técnica / COC</p>
+            <label class="flex items-center gap-2"><i class="fa-solid fa-pen text-[10px] text-muted opacity-0 transition group-hover:opacity-100"></i><input class="amt w-32 rounded bg-transparent px-1.5 py-0.5 text-right tabular-nums hover:bg-soft focus:bg-white focus:outline-none focus:ring-1 focus:ring-forest" value="180,00 €"></label>
+          </div>
+          <div class="group flex items-center justify-between gap-4 border-b border-line/70 py-3">
+            <p>Tasa DGT y placas</p>
+            <label class="flex items-center gap-2"><i class="fa-solid fa-pen text-[10px] text-muted opacity-0 transition group-hover:opacity-100"></i><input class="amt w-32 rounded bg-transparent px-1.5 py-0.5 text-right tabular-nums hover:bg-soft focus:bg-white focus:outline-none focus:ring-1 focus:ring-forest" value="120,00 €"></label>
+          </div>
+          <div class="group flex items-center justify-between gap-4 border-b border-line/70 py-3">
+            <p>Gestoría</p>
+            <label class="flex items-center gap-2"><i class="fa-solid fa-pen text-[10px] text-muted opacity-0 transition group-hover:opacity-100"></i><input class="amt w-32 rounded bg-transparent px-1.5 py-0.5 text-right tabular-nums hover:bg-soft focus:bg-white focus:outline-none focus:ring-1 focus:ring-forest" value="250,00 €"></label>
+          </div>
+          <div class="group flex items-center justify-between gap-4 border-b border-line/70 py-3">
+            <p>Impuesto de circulación (IVTM) · Valencia</p>
+            <label class="flex items-center gap-2"><i class="fa-solid fa-pen text-[10px] text-muted opacity-0 transition group-hover:opacity-100"></i><input class="amt w-32 rounded bg-transparent px-1.5 py-0.5 text-right tabular-nums hover:bg-soft focus:bg-white focus:outline-none focus:ring-1 focus:ring-forest" value="160,00 €"></label>
+          </div>
+          <div class="group flex items-center justify-between gap-4 py-3">
+            <div><p>Honorarios</p><p class="mt-0.5 text-[11.5px] text-muted">Fijo por coche</p></div>
+            <label class="flex items-center gap-2"><i class="fa-solid fa-pen text-[10px] text-muted opacity-0 transition group-hover:opacity-100"></i><input class="amt w-32 rounded bg-transparent px-1.5 py-0.5 text-right tabular-nums hover:bg-soft focus:bg-white focus:outline-none focus:ring-1 focus:ring-forest" value="3.500,00 €"></label>
+          </div>
+        </div>
+
+        <div id="total" class="mx-6 border-t border-ink/80 pt-5 pb-2">
+          <p class="text-[12.5px] text-muted">Precio final matriculado en España</p>
+          <div class="mt-1 flex flex-wrap items-end justify-between gap-2">
+            <p id="total-value" class="text-[38px] font-semibold leading-none tracking-tight tabular-nums">127.480,00 €</p>
+            <p id="budget-delta" class="pb-1 text-[12px] text-forest"><i class="fa-solid fa-circle-check mr-1"></i>2.520 € por debajo del máx.</p>
+          </div>
+        </div>
+
+        <div class="px-6 pb-6 pt-4">
+          <label class="text-[12px] font-medium text-muted">Notas internas</label>
+          <textarea id="notes" rows="3" class="mt-2 w-full resize-none rounded-md border border-line bg-paper/60 px-3 py-2.5 text-[13px] placeholder:text-muted/70 focus:outline-none focus:border-forest focus:bg-white" placeholder="Ej.: confirmar historial de mantenimiento con el concesionario…">Vendedor confirma revisión oficial en 01/2026. Negociar 1.000 € si se reserva esta semana.</textarea>
+          <div class="mt-4 grid grid-cols-2 gap-3">
+            <button id="save" class="rounded-md border border-line bg-white px-4 py-2.5 text-[13.5px] font-medium hover:bg-soft">Guardar borrador</button>
+            <button id="approve" class="rounded-md bg-forest px-4 py-2.5 text-[13.5px] font-medium text-white hover:bg-forest-dark"><i class="fa-solid fa-check mr-1.5 text-[11px]"></i>Aprobar presupuesto</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script src="assets/pages/coche.js"></script>
+</body>
+</html>

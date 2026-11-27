@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta_importacion_Javier_Martinez.pdf</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/tw.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body class="bg-[#E6E4DE] font-sans text-ink antialiased">
+
+<header id="header" class="no-print sticky top-0 z-20 border-b border-black/5 bg-[#E6E4DE]/90 backdrop-blur">
+  <div class="mx-auto flex max-w-[1300px] items-center justify-between gap-4 px-4 sm:px-8 py-3.5">
+    <div class="flex items-center gap-3 min-w-0">
+      <a href="dossier.html" class="mr-1 grid h-8 w-8 place-items-center rounded-md text-muted hover:bg-white/70 hover:text-ink" title="Volver al constructor"><i class="fa-solid fa-arrow-left text-[12px]"></i></a>
+      <i class="fa-solid fa-file-pdf text-[#9A3B2E]"></i>
+      <p class="truncate text-[13px] font-medium">Propuesta_importacion_Javier_Martinez.pdf</p>
+      <span id="meta" class="hidden sm:inline text-[12px] text-muted">4 páginas · A4 · 2,4 MB</span>
+    </div>
+    <button id="print" class="inline-flex items-center gap-2 rounded-md bg-ink px-3.5 py-2 text-[12.5px] font-medium text-white"><i class="fa-solid fa-download text-[11px]"></i>Descargar</button>
+  </div>
+</header>
+
+<main id="pages" class="mx-auto grid max-w-[1300px] grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 px-4 sm:px-8 py-10"></main>
+
+<script>
+// Las páginas se generan con los coches y opciones elegidos en el constructor.
+const pages = APP.dossierPages();
+document.getElementById('pages').innerHTML = pages.join('');
+document.querySelectorAll('#pages > article').forEach((a, i) => { a.id = 'p' + (i + 1); });
+document.getElementById('meta').textContent = pages.length + ' páginas · A4 · ' + (0.6 * pages.length).toFixed(1).replace('.', ',') + ' MB';
+// "Descargar": abre el diálogo de impresión del navegador → Guardar como PDF
+document.getElementById('print').addEventListener('click', () => window.print());
+if (location.hash) { const t = document.querySelector(location.hash); if (t) setTimeout(() => t.scrollIntoView({ block: 'start' }), 300); }
+</script>
+</body>
+</html>

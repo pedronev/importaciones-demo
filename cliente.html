@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Javier Martínez · LOGO</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/tw.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body class="bg-paper font-sans text-ink antialiased">
+
+<aside id="sidebar" data-active="solicitudes"></aside>
+
+
+<main id="main" class="lg:pl-60">
+  <div class="mx-auto w-full max-w-[1280px] px-4 sm:px-8 lg:px-10 py-8 lg:py-10">
+
+    <section id="header" class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div>
+        <nav class="flex items-center gap-2 text-[12.5px] text-muted"><a href="solicitudes.html" class="hover:text-ink">Solicitudes</a><i class="fa-solid fa-chevron-right text-[9px]"></i><span class="text-ink">Javier Martínez</span></nav>
+        <div class="mt-2 flex flex-wrap items-center gap-3">
+          <h1 class="text-[28px] font-semibold tracking-tight">Solicitud de Javier Martínez</h1>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2 py-0.5 text-[11.5px] text-ink/80"><span class="h-1.5 w-1.5 rounded-full bg-[#5A6B8E]"></span>Presupuestando</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-[12.5px]">
+        <span class="text-muted mr-2">Recibida hoy, 09:42</span>
+        <button data-soon="Llamaría al +34 612 48 93 27 desde tu teléfono" class="rounded-md border border-line bg-white px-3 py-2 hover:bg-soft"><i class="fa-solid fa-phone mr-1.5 text-[11px] text-muted"></i>Llamar</button>
+        <button data-soon class="rounded-md border border-line bg-white px-3 py-2 hover:bg-soft"><i class="fa-solid fa-ellipsis text-muted"></i></button>
+      </div>
+    </section>
+
+    <div id="content" class="mt-8 grid grid-cols-1 lg:grid-cols-5 gap-6">
+
+      <div id="left-col" class="lg:col-span-2 space-y-6">
+        <section id="client-card" class="rounded-lg border border-line bg-white">
+          <div class="flex items-center gap-4 p-5 border-b border-line">
+            <div class="grid h-11 w-11 place-items-center rounded-full bg-forest-tint text-[14px] font-semibold text-forest">JM</div>
+            <div>
+              <p class="text-[15px] font-semibold">Javier Martínez Llorens</p>
+              <p class="text-[12.5px] text-muted">Cliente particular · primera solicitud</p>
+            </div>
+          </div>
+          <dl class="divide-y divide-line/80 text-[13.5px]">
+            <div class="flex items-center justify-between gap-4 px-5 py-3"><dt class="text-muted">Teléfono</dt><dd class="tabular-nums">+34 612 48 93 27</dd></div>
+            <div class="flex items-center justify-between gap-4 px-5 py-3"><dt class="text-muted">Email</dt><dd class="truncate">javier.martinez.ll@gmail.com</dd></div>
+            <div class="flex items-center justify-between gap-4 px-5 py-3"><dt class="text-muted">Ciudad</dt><dd>Valencia</dd></div>
+            <div class="flex items-center justify-between gap-4 px-5 py-3"><dt class="text-muted">Origen</dt><dd class="text-right">Meta Ads · Formulario Porsche Nov</dd></div>
+            <div class="flex items-center justify-between gap-4 px-5 py-3"><dt class="text-muted">ID Zoho</dt><dd class="tabular-nums text-muted">LD-2026-04812</dd></div>
+          </dl>
+          <div class="border-t border-line px-5 py-3.5">
+            <a href="#" data-soon="Abriría el lead LD-2026-04812 en Zoho CRM" class="inline-flex items-center gap-2 text-[13px] font-medium text-forest hover:underline">Ver en Zoho CRM<i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
+          </div>
+        </section>
+
+        <section id="original-message" class="rounded-lg border border-line bg-white p-5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-[13px] font-medium">Mensaje original</h2>
+            <span class="text-[11.5px] text-muted">Formulario Meta · 09:42</span>
+          </div>
+          <blockquote class="mt-4 border-l-2 border-forest pl-4 font-serif text-[18px] leading-[1.5] italic text-ink/90">
+            “Busco un 911 Carrera S o GTS, gris o negro, del 2020 en adelante, menos de 40.000 km, máximo 130.000 € ya matriculado en España.”
+          </blockquote>
+          <div class="mt-5 grid grid-cols-2 gap-3 text-[12px]">
+            <div class="rounded-md bg-paper px-3 py-2.5"><p class="text-muted">¿Financiación?</p><p class="mt-0.5 font-medium">No, contado</p></div>
+            <div class="rounded-md bg-paper px-3 py-2.5"><p class="text-muted">Plazo de compra</p><p class="mt-0.5 font-medium">Menos de 1 mes</p></div>
+          </div>
+        </section>
+      </div>
+
+      <section id="criteria" class="lg:col-span-3 rounded-lg border border-line bg-white">
+        <div class="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between p-6 border-b border-line">
+          <div>
+            <h2 class="text-[17px] font-semibold tracking-tight">Criterios de búsqueda</h2>
+            <p class="mt-1 text-[12.5px] text-muted">Puedes ajustar cualquier criterio antes de buscar.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 self-start rounded-full bg-soft px-2.5 py-1 text-[11.5px] text-muted"><i class="fa-regular fa-message text-[10px]"></i>Interpretado del mensaje</span>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <div id="field-models">
+            <label class="text-[12px] font-medium text-muted">Marcas / Modelos</label>
+            <div class="mt-2 flex flex-wrap items-center gap-2 rounded-md border border-line px-2.5 py-2 focus-within:border-forest">
+              <span class="inline-flex items-center gap-2 rounded-md bg-soft px-2.5 py-1 text-[13px]">Porsche 911 Carrera S<button class="text-muted hover:text-ink"><i class="fa-solid fa-xmark text-[10px]"></i></button></span>
+              <span class="inline-flex items-center gap-2 rounded-md bg-soft px-2.5 py-1 text-[13px]">Porsche 911 Carrera GTS<button class="text-muted hover:text-ink"><i class="fa-solid fa-xmark text-[10px]"></i></button></span>
+              <input id="model-input" class="min-w-[140px] flex-1 bg-transparent px-1 py-1 text-[13px] placeholder:text-muted/70 focus:outline-none" placeholder="Añadir modelo…">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="text-[12px] font-medium text-muted">Año desde</label>
+              <div class="relative mt-2">
+                <select class="w-full appearance-none rounded-md border border-line bg-white px-3 py-2.5 text-[13.5px] focus:outline-none focus:border-forest"><option>2019</option><option selected>2020</option><option>2021</option><option>2022</option></select>
+                <i class="fa-solid fa-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-muted"></i>
+              </div>
+            </div>
+            <div>
+              <label class="text-[12px] font-medium text-muted">Kilómetros máx.</label>
+              <div class="relative mt-2">
+                <input value="40.000" class="w-full rounded-md border border-line px-3 py-2.5 pr-10 text-[13.5px] tabular-nums focus:outline-none focus:border-forest">
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[12px] text-muted">km</span>
+              </div>
+            </div>
+            <div>
+              <label class="text-[12px] font-medium text-muted">Cambio</label>
+              <div class="relative mt-2">
+                <select class="w-full appearance-none rounded-md border border-line bg-white px-3 py-2.5 text-[13.5px] focus:outline-none focus:border-forest"><option selected>Automático (PDK)</option><option>Manual</option><option>Indiferente</option></select>
+                <i class="fa-solid fa-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-muted"></i>
+              </div>
+            </div>
+            <div>
+              <label class="text-[12px] font-medium text-muted">Presupuesto final máx.</label>
+              <div class="relative mt-2">
+                <input value="130.000" class="w-full rounded-md border border-line px-3 py-2.5 pr-10 text-[13.5px] font-medium tabular-nums focus:outline-none focus:border-forest">
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[12px] text-muted">€</span>
+              </div>
+              <p class="mt-1.5 text-[11.5px] text-muted">Matriculado en España, todo incluido</p>
+            </div>
+          </div>
+
+          <div id="field-colors">
+            <label class="text-[12px] font-medium text-muted">Colores</label>
+            <div class="mt-2 flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-2 rounded-full border border-forest/30 bg-forest-tint px-3 py-1 text-[13px] text-forest"><span class="h-3 w-3 rounded-full bg-[#8B8E90] ring-1 ring-black/10"></span>Gris<button><i class="fa-solid fa-xmark text-[10px]"></i></button></span>
+              <span class="inline-flex items-center gap-2 rounded-full border border-forest/30 bg-forest-tint px-3 py-1 text-[13px] text-forest"><span class="h-3 w-3 rounded-full bg-[#141516] ring-1 ring-black/10"></span>Negro<button><i class="fa-solid fa-xmark text-[10px]"></i></button></span>
+              <button class="inline-flex items-center gap-1.5 rounded-full border border-dashed border-line px-3 py-1 text-[13px] text-muted hover:text-ink"><i class="fa-solid fa-plus text-[10px]"></i>Añadir color</button>
+            </div>
+          </div>
+
+          <div id="field-extras">
+            <label class="text-[12px] font-medium text-muted">Extras deseados</label>
+            <div class="mt-2 flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-[13px]">Sport Chrono<button class="text-muted"><i class="fa-solid fa-xmark text-[10px]"></i></button></span>
+              <span class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-[13px]">Techo solar<button class="text-muted"><i class="fa-solid fa-xmark text-[10px]"></i></button></span>
+              <button class="inline-flex items-center gap-1.5 rounded-full border border-dashed border-line px-3 py-1 text-[13px] text-muted hover:text-ink"><i class="fa-solid fa-plus text-[10px]"></i>Añadir extra</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-line bg-paper/50 px-6 py-4 rounded-b-lg">
+          <p class="text-[12px] text-muted"><i class="fa-solid fa-circle-info mr-1.5"></i>Se buscará en ambos portales con precio final calculado para Valencia.</p>
+          <button id="search-btn" class="inline-flex items-center justify-center gap-2 rounded-md bg-forest px-5 py-2.5 text-[13.5px] font-medium text-white hover:bg-forest-dark"><i class="fa-solid fa-magnifying-glass text-[12px]"></i>Buscar en Mobile.de y AutoScout24</button>
+        </div>
+      </section>
+    </div>
+
+    <section id="history" class="mt-6 rounded-lg border border-line bg-white p-6">
+      <h2 class="text-[13px] font-medium">Historial</h2>
+      <ol class="mt-6 grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-0">
+        <li class="relative md:pr-6">
+          <div class="flex items-center"><span class="grid h-6 w-6 place-items-center rounded-full bg-forest text-white"><i class="fa-solid fa-check text-[10px]"></i></span><span class="hidden md:block ml-3 h-px flex-1 bg-forest/40"></span></div>
+          <p class="mt-3 text-[13.5px] font-medium">Solicitud recibida</p>
+          <p class="mt-0.5 text-[12px] text-muted tabular-nums">Hoy, 09:42 · Meta Ads</p>
+        </li>
+        <li class="relative md:pr-6">
+          <div class="flex items-center"><span class="grid h-6 w-6 place-items-center rounded-full bg-forest text-white"><i class="fa-solid fa-check text-[10px]"></i></span><span class="hidden md:block ml-3 h-px flex-1 bg-forest/40"></span></div>
+          <p class="mt-3 text-[13.5px] font-medium">Búsqueda realizada</p>
+          <p class="mt-0.5 text-[12px] text-muted tabular-nums">Hoy, 10:05 · 24 coches encontrados</p>
+        </li>
+        <li class="relative md:pr-6">
+          <div class="flex items-center"><span class="grid h-6 w-6 place-items-center rounded-full border-2 border-forest bg-white"><span class="h-2 w-2 rounded-full bg-forest"></span></span><span class="hidden md:block ml-3 h-px flex-1 border-t border-dashed border-line"></span></div>
+          <p class="mt-3 text-[13.5px] font-medium">Presupuesto creado</p>
+          <p class="mt-0.5 text-[12px] text-muted tabular-nums">Hoy, 11:30 · Borrador · 3 coches</p>
+        </li>
+        <li class="relative">
+          <div class="flex items-center"><span class="grid h-6 w-6 place-items-center rounded-full border border-line bg-white"><span class="h-1.5 w-1.5 rounded-full bg-line"></span></span></div>
+          <p class="mt-3 text-[13.5px] font-medium text-muted">Dossier enviado</p>
+          <p class="mt-0.5 text-[12px] text-muted">Pendiente</p>
+        </li>
+      </ol>
+    </section>
+  </div>
+</main>
+<script src="assets/pages/cliente.js"></script>
+</body>
+</html>

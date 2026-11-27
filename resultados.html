@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resultados · LOGO</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/tw.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body class="bg-paper font-sans text-ink antialiased">
+
+<aside id="sidebar" data-active="busquedas"></aside>
+
+
+<main id="main" class="lg:pl-60 pb-28">
+  <div class="mx-auto w-full max-w-[1320px] px-4 sm:px-8 lg:px-10 py-8 lg:py-10">
+
+    <section id="header" class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div>
+        <nav class="flex items-center gap-2 text-[12.5px] text-muted"><a href="solicitudes.html" class="hover:text-ink">Solicitudes</a><i class="fa-solid fa-chevron-right text-[9px]"></i><a href="cliente.html" class="hover:text-ink">Javier Martínez</a><i class="fa-solid fa-chevron-right text-[9px]"></i><span class="text-ink">Resultados</span></nav>
+        <h1 class="mt-2 text-[26px] font-semibold tracking-tight">Resultados para Javier Martínez <span class="font-normal text-muted">· 24 coches encontrados</span></h1>
+        <div class="mt-3 flex flex-wrap gap-1.5 text-[12px] text-muted">
+          <span class="rounded-full border border-line bg-white px-2.5 py-0.5">911 Carrera S / GTS</span>
+          <span class="rounded-full border border-line bg-white px-2.5 py-0.5">2020+</span>
+          <span class="rounded-full border border-line bg-white px-2.5 py-0.5">&lt; 40.000 km</span>
+          <span class="rounded-full border border-line bg-white px-2.5 py-0.5">PDK</span>
+          <span class="rounded-full border border-line bg-white px-2.5 py-0.5">Gris, Negro</span>
+          <span class="rounded-full border border-line bg-white px-2.5 py-0.5">≤ 130.000 € final</span>
+          <a href="cliente.html" class="px-1.5 py-0.5 font-medium text-forest hover:underline">Editar criterios</a>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-[12px] text-muted hidden sm:inline">Actualizado hace 4 min</span>
+        <label class="relative">
+          <select id="sort" class="appearance-none rounded-md border border-line bg-white py-2 pl-3 pr-9 text-[13px] focus:outline-none focus:border-forest">
+            <option value="match">Ordenar por: Mejor encaje</option><option value="final">Ordenar por: Precio final ↑</option><option value="km">Ordenar por: Kilómetros ↑</option><option value="year">Ordenar por: Año ↓</option>
+          </select>
+          <i class="fa-solid fa-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-muted"></i>
+        </label>
+      </div>
+    </section>
+
+    <div class="mt-8 grid grid-cols-1 lg:grid-cols-[232px_1fr] gap-8">
+
+      <aside id="filters" class="text-[13px] lg:sticky lg:top-8 self-start">
+        <div class="flex items-center justify-between pb-3">
+          <h2 class="font-medium">Filtros</h2>
+          <button id="reset" class="text-[12px] text-muted hover:text-ink">Restablecer</button>
+        </div>
+        <div class="divide-y divide-line border-t border-line">
+          <div class="py-4">
+            <p class="text-[11.5px] uppercase tracking-[0.1em] text-muted">Portal</p>
+            <label class="mt-3 flex items-center gap-2.5"><input type="checkbox" checked data-filter="portal" value="Mobile.de" class="h-4 w-4 accent-[#1F4A3A]">Mobile.de<span class="ml-auto text-[12px] text-muted tabular-nums">14</span></label>
+            <label class="mt-2 flex items-center gap-2.5"><input type="checkbox" checked data-filter="portal" value="AutoScout24" class="h-4 w-4 accent-[#1F4A3A]">AutoScout24<span class="ml-auto text-[12px] text-muted tabular-nums">10</span></label>
+          </div>
+          <div class="py-4">
+            <p class="text-[11.5px] uppercase tracking-[0.1em] text-muted">Precio final en España</p>
+            <div class="relative mt-4 h-1 rounded-full bg-line">
+              <div class="absolute left-[12%] right-[18%] h-1 rounded-full bg-forest"></div>
+              <span class="absolute left-[12%] top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-forest bg-white"></span>
+              <span class="absolute right-[18%] top-1/2 h-3.5 w-3.5 translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-forest bg-white"></span>
+            </div>
+            <div class="mt-4 grid grid-cols-2 gap-2">
+              <input id="min" value="95.000 €" class="w-full rounded-md border border-line bg-white px-2.5 py-1.5 text-[12.5px] tabular-nums">
+              <input id="max" value="135.000 €" class="w-full rounded-md border border-line bg-white px-2.5 py-1.5 text-[12.5px] tabular-nums">
+            </div>
+          </div>
+          <div class="py-4">
+            <p class="text-[11.5px] uppercase tracking-[0.1em] text-muted">Año</p>
+            <div class="mt-3 grid grid-cols-2 gap-2">
+              <select class="rounded-md border border-line bg-white px-2 py-1.5 text-[12.5px]"><option>Desde 2020</option></select>
+              <select class="rounded-md border border-line bg-white px-2 py-1.5 text-[12.5px]"><option>Hasta 2024</option></select>
+            </div>
+          </div>
+          <div class="py-4">
+            <p class="text-[11.5px] uppercase tracking-[0.1em] text-muted">Kilómetros</p>
+            <select class="mt-3 w-full rounded-md border border-line bg-white px-2 py-1.5 text-[12.5px]"><option>Hasta 40.000 km</option></select>
+          </div>
+          <div class="py-4">
+            <p class="text-[11.5px] uppercase tracking-[0.1em] text-muted">Potencia</p>
+            <select class="mt-3 w-full rounded-md border border-line bg-white px-2 py-1.5 text-[12.5px]"><option>Desde 385 CV</option></select>
+          </div>
+          <div class="py-4">
+            <p class="text-[11.5px] uppercase tracking-[0.1em] text-muted">Color</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button title="Gris" data-color="gris" class="swatch h-7 w-7 rounded-full bg-[#8B8E90] ring-2 ring-forest ring-offset-2 ring-offset-paper"></button>
+              <button title="Negro" data-color="negro" class="swatch h-7 w-7 rounded-full bg-[#141516] ring-2 ring-forest ring-offset-2 ring-offset-paper"></button>
+              <button title="Blanco" data-color="blanco" class="swatch h-7 w-7 rounded-full bg-white ring-1 ring-line"></button>
+              <button title="Azul" data-color="azul" class="swatch h-7 w-7 rounded-full bg-[#27406B] ring-1 ring-line"></button>
+              <button title="Plata" data-color="plata" class="swatch h-7 w-7 rounded-full bg-[#C9CBCC] ring-1 ring-line"></button>
+            </div>
+          </div>
+          <div class="py-4">
+            <p class="text-[11.5px] uppercase tracking-[0.1em] text-muted">Vendedor</p>
+            <label class="mt-3 flex items-center gap-2.5"><input type="checkbox" checked data-filter="seller" value="Concesionario" class="h-4 w-4 accent-[#1F4A3A]">Concesionario<span class="ml-auto text-[12px] text-muted tabular-nums">19</span></label>
+            <label class="mt-2 flex items-center gap-2.5"><input type="checkbox" checked data-filter="seller" value="Particular" class="h-4 w-4 accent-[#1F4A3A]">Particular<span class="ml-auto text-[12px] text-muted tabular-nums">5</span></label>
+          </div>
+          <div class="py-4 flex items-center justify-between">
+            <div><p>IVA deducible</p><p class="text-[11.5px] text-muted">Solo coches con IVA</p></div>
+            <label class="relative inline-flex cursor-pointer items-center"><input id="iva" type="checkbox" class="peer sr-only"><span class="h-5 w-9 rounded-full bg-line transition peer-checked:bg-forest"></span><span class="absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow transition peer-checked:translate-x-4"></span></label>
+          </div>
+        </div>
+      </aside>
+
+      <section id="results" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 self-start">
+
+        <article id="car-1" data-id="911s" data-card data-selected="1" class="card group overflow-hidden rounded-lg border border-forest bg-white ring-1 ring-forest">
+          <div class="relative aspect-[4/3] overflow-hidden bg-soft">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_6c59d3431f_56ce3fb8ca215460.png" alt="Porsche 911 Carrera S gris" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]">
+            <span class="absolute left-3 top-3 rounded bg-white/95 px-2 py-0.5 text-[11px] font-medium">Mobile.de</span>
+            <button class="sel absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-md bg-forest text-white shadow-sm"><i class="fa-solid fa-check text-[12px]"></i></button>
+          </div>
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-[15px] font-semibold leading-snug">Porsche 911 Carrera S (992)</h3>
+              <span class="whitespace-nowrap text-[12px] text-muted">Encaje <span class="font-semibold text-forest tabular-nums">94%</span></span>
+            </div>
+            <p class="mt-1 text-[12.5px] text-muted tabular-nums">2021 · 28.400 km · 450 CV · PDK</p>
+            <p class="mt-1 text-[12px] text-muted"><i class="fa-solid fa-location-dot mr-1 text-[10px]"></i>Múnich, DE · Concesionario</p>
+            <div class="mt-4 border-t border-line pt-3">
+              <div class="flex justify-between text-[12px] text-muted"><span>Precio en Alemania</span><span class="tabular-nums">112.900 €</span></div>
+              <div class="mt-1.5 flex items-end justify-between"><span class="text-[12px] text-ink">Precio final en España</span><span class="text-[20px] font-semibold tracking-tight tabular-nums">127.480 €</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article id="car-2" data-id="gts" data-card data-selected="1" class="card group overflow-hidden rounded-lg border border-forest bg-white ring-1 ring-forest">
+          <div class="relative aspect-[4/3] overflow-hidden bg-soft">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_a4b6830315_1d6515fbe87afec8.png" alt="Porsche 911 Carrera GTS negro" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]">
+            <span class="absolute left-3 top-3 rounded bg-white/95 px-2 py-0.5 text-[11px] font-medium">AutoScout24</span>
+            <button class="sel absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-md bg-forest text-white shadow-sm"><i class="fa-solid fa-check text-[12px]"></i></button>
+          </div>
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-[15px] font-semibold leading-snug">Porsche 911 Carrera GTS (992)</h3>
+              <span class="whitespace-nowrap text-[12px] text-muted">Encaje <span class="font-semibold text-forest tabular-nums">91%</span></span>
+            </div>
+            <p class="mt-1 text-[12.5px] text-muted tabular-nums">2021 · 31.200 km · 480 CV · PDK</p>
+            <p class="mt-1 text-[12px] text-muted"><i class="fa-solid fa-location-dot mr-1 text-[10px]"></i>Stuttgart, DE · Concesionario</p>
+            <div class="mt-4 border-t border-line pt-3">
+              <div class="flex justify-between text-[12px] text-muted"><span>Precio en Alemania</span><span class="tabular-nums">114.800 €</span></div>
+              <div class="mt-1.5 flex items-end justify-between"><span class="text-[12px] text-ink">Precio final en España</span><span class="text-[20px] font-semibold tracking-tight tabular-nums">129.640 €</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article id="car-3" data-id="911s-ffm" data-card data-selected="0" class="card group overflow-hidden rounded-lg border border-line bg-white">
+          <div class="relative aspect-[4/3] overflow-hidden bg-soft">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_bf430c29f2_2278515a469bbc17.png" alt="Porsche 911 Carrera S gris perfil" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]">
+            <span class="absolute left-3 top-3 rounded bg-white/95 px-2 py-0.5 text-[11px] font-medium">Mobile.de</span>
+            <button class="sel absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-md bg-white/95 text-muted shadow-sm hover:text-ink"><i class="fa-regular fa-bookmark text-[12px]"></i></button>
+          </div>
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-[15px] font-semibold leading-snug">Porsche 911 Carrera S (992)</h3>
+              <span class="whitespace-nowrap text-[12px] text-muted">Encaje <span class="font-semibold text-forest tabular-nums">88%</span></span>
+            </div>
+            <p class="mt-1 text-[12.5px] text-muted tabular-nums">2020 · 36.800 km · 450 CV · PDK</p>
+            <p class="mt-1 text-[12px] text-muted"><i class="fa-solid fa-location-dot mr-1 text-[10px]"></i>Frankfurt, DE · Particular</p>
+            <div class="mt-4 border-t border-line pt-3">
+              <div class="flex justify-between text-[12px] text-muted"><span>Precio en Alemania</span><span class="tabular-nums">104.500 €</span></div>
+              <div class="mt-1.5 flex items-end justify-between"><span class="text-[12px] text-ink">Precio final en España</span><span class="text-[20px] font-semibold tracking-tight tabular-nums">118.320 €</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article id="car-4" data-id="4s" data-card data-selected="0" class="card group overflow-hidden rounded-lg border border-line bg-white">
+          <div class="relative aspect-[4/3] overflow-hidden bg-soft">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_351085848e_0f1ef0b8e9d53fa5.png" alt="Porsche 911 Carrera 4S plata" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]">
+            <span class="absolute left-3 top-3 rounded bg-white/95 px-2 py-0.5 text-[11px] font-medium">AutoScout24</span>
+            <button class="sel absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-md bg-white/95 text-muted shadow-sm hover:text-ink"><i class="fa-regular fa-bookmark text-[12px]"></i></button>
+          </div>
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-[15px] font-semibold leading-snug">Porsche 911 Carrera 4S (992)</h3>
+              <span class="whitespace-nowrap text-[12px] text-muted">Encaje <span class="font-semibold text-ink/70 tabular-nums">82%</span></span>
+            </div>
+            <p class="mt-1 text-[12.5px] text-muted tabular-nums">2021 · 24.100 km · 450 CV · PDK</p>
+            <p class="mt-1 text-[12px] text-muted"><i class="fa-solid fa-location-dot mr-1 text-[10px]"></i>Hamburgo, DE · Concesionario</p>
+            <div class="mt-4 border-t border-line pt-3">
+              <div class="flex justify-between text-[12px] text-muted"><span>Precio en Alemania</span><span class="tabular-nums">118.900 €</span></div>
+              <div class="mt-1.5 flex items-end justify-between"><span class="text-[12px] text-ink">Precio final en España</span><span class="text-[20px] font-semibold tracking-tight tabular-nums">134.210 €</span></div>
+              <p class="mt-1 text-right text-[11px] text-[#9A5B2E]">Supera el presupuesto en 4.210 €</p>
+            </div>
+          </div>
+        </article>
+
+        <article id="car-5" data-id="911s-cgn" data-card data-selected="0" class="card group overflow-hidden rounded-lg border border-line bg-white">
+          <div class="relative aspect-[4/3] overflow-hidden bg-soft">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_d93fb5b233_c77f8f286a9576d0.png" alt="Porsche 911 Carrera S negro trasera" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]">
+            <span class="absolute left-3 top-3 rounded bg-white/95 px-2 py-0.5 text-[11px] font-medium">Mobile.de</span>
+            <button class="sel absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-md bg-white/95 text-muted shadow-sm hover:text-ink"><i class="fa-regular fa-bookmark text-[12px]"></i></button>
+          </div>
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-[15px] font-semibold leading-snug">Porsche 911 Carrera S (992)</h3>
+              <span class="whitespace-nowrap text-[12px] text-muted">Encaje <span class="font-semibold text-forest tabular-nums">86%</span></span>
+            </div>
+            <p class="mt-1 text-[12.5px] text-muted tabular-nums">2020 · 39.200 km · 450 CV · PDK</p>
+            <p class="mt-1 text-[12px] text-muted"><i class="fa-solid fa-location-dot mr-1 text-[10px]"></i>Colonia, DE · Concesionario</p>
+            <div class="mt-4 border-t border-line pt-3">
+              <div class="flex justify-between text-[12px] text-muted"><span>Precio en Alemania</span><span class="tabular-nums">101.900 €</span></div>
+              <div class="mt-1.5 flex items-end justify-between"><span class="text-[12px] text-ink">Precio final en España</span><span class="text-[20px] font-semibold tracking-tight tabular-nums">115.460 €</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article id="car-6" data-id="m4" data-card data-selected="1" class="card group overflow-hidden rounded-lg border border-forest bg-white ring-1 ring-forest">
+          <div class="relative aspect-[4/3] overflow-hidden bg-soft">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_82f77015c2_a92ea87496f62da9.png" alt="BMW M4 Competition" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]">
+            <span class="absolute left-3 top-3 rounded bg-white/95 px-2 py-0.5 text-[11px] font-medium">AutoScout24</span>
+            <span class="absolute left-3 bottom-3 rounded bg-ink/80 px-2 py-0.5 text-[11px] text-white">Alternativa</span>
+            <button class="sel absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-md bg-forest text-white shadow-sm"><i class="fa-solid fa-check text-[12px]"></i></button>
+          </div>
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-[15px] font-semibold leading-snug">BMW M4 Competition (G82)</h3>
+              <span class="whitespace-nowrap text-[12px] text-muted">Encaje <span class="font-semibold text-ink/70 tabular-nums">71%</span></span>
+            </div>
+            <p class="mt-1 text-[12.5px] text-muted tabular-nums">2022 · 15.600 km · 510 CV · Steptronic</p>
+            <p class="mt-1 text-[12px] text-muted"><i class="fa-solid fa-location-dot mr-1 text-[10px]"></i>Düsseldorf, DE · Concesionario</p>
+            <div class="mt-4 border-t border-line pt-3">
+              <div class="flex justify-between text-[12px] text-muted"><span>Precio en Alemania</span><span class="tabular-nums">82.900 €</span></div>
+              <div class="mt-1.5 flex items-end justify-between"><span class="text-[12px] text-ink">Precio final en España</span><span class="text-[20px] font-semibold tracking-tight tabular-nums">94.350 €</span></div>
+            </div>
+          </div>
+        </article>
+
+        <div id="load-more" class="sm:col-span-2 xl:col-span-3 flex flex-col items-center gap-3 pt-4 text-[12.5px] text-muted">
+          <span id="showing">Mostrando 6 de 24</span>
+          <button data-soon="Cargaría los 18 coches restantes" class="rounded-md border border-line bg-white px-4 py-2 text-ink hover:bg-soft">Cargar más resultados</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="selection-bar" class="fixed bottom-0 left-0 right-0 lg:left-60 z-20 border-t border-line bg-white/95 backdrop-blur">
+  <div class="mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-10 py-3.5">
+    <div class="flex items-center gap-4 min-w-0">
+      <div id="sel-thumbs" class="flex -space-x-2"></div>
+      <div class="min-w-0">
+        <p id="sel-count" class="text-[14px] font-medium">3 coches seleccionados</p>
+        <p class="text-[12px] text-muted hidden sm:block">Se añadirán al presupuesto de Javier Martínez</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="sel-clear" class="hidden sm:inline-flex rounded-md px-3 py-2.5 text-[13px] text-muted hover:text-ink">Limpiar</button>
+      <button id="prepare" class="inline-flex items-center gap-2 rounded-md bg-forest px-5 py-2.5 text-[13.5px] font-medium text-white hover:bg-forest-dark">Preparar presupuesto<i class="fa-solid fa-arrow-right text-[11px]"></i></button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/pages/resultados.js"></script>
+</body>
+</html>

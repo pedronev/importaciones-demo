@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossier · LOGO</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/tw.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body class="bg-paper font-sans text-ink antialiased">
+
+<aside id="sidebar" data-active="dossiers"></aside>
+
+
+<main id="main" class="lg:pl-60">
+  <section id="header" class="border-b border-line bg-paper">
+    <div class="flex flex-col gap-4 px-4 sm:px-8 lg:px-10 py-6 md:flex-row md:items-center md:justify-between">
+      <div>
+        <nav class="flex items-center gap-2 text-[12.5px] text-muted"><a href="dossier.html" class="hover:text-ink">Dossiers</a><i class="fa-solid fa-chevron-right text-[9px]"></i><span class="text-ink">Javier Martínez</span></nav>
+        <div class="mt-1.5 flex flex-wrap items-center gap-3">
+          <h1 class="text-[24px] font-semibold tracking-tight">Dossier para Javier Martínez</h1>
+          <span id="saved-at" class="text-[12px] text-muted"><i class="fa-solid fa-circle-check mr-1 text-forest"></i>Guardado automáticamente · 11:52</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="zoho" class="inline-flex items-center gap-2 rounded-md border border-line bg-white px-4 py-2.5 text-[13.5px] font-medium hover:bg-soft"><i class="fa-solid fa-cloud-arrow-up text-[12px] text-muted"></i>Guardar en Zoho</button>
+        <a href="dossier-pdf.html" id="download" class="inline-flex items-center gap-2 rounded-md bg-forest px-4 py-2.5 text-[13.5px] font-medium text-white hover:bg-forest-dark"><i class="fa-solid fa-download text-[12px]"></i>Descargar PDF</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid grid-cols-1 xl:grid-cols-[400px_1fr]">
+    <section id="builder" class="border-b xl:border-b-0 xl:border-r border-line bg-white px-4 sm:px-8 xl:px-7 py-7 space-y-8">
+
+      <div id="cars-list">
+        <div class="flex items-center justify-between">
+          <h2 class="text-[13px] font-medium">Coches incluidos</h2>
+          <span id="car-count" class="text-[12px] text-muted">3 aprobados</span>
+        </div>
+        <ul id="car-list" class="mt-3 space-y-2">
+          <li class="flex items-center gap-3 rounded-md border border-line bg-white p-2.5 hover:border-ink/20">
+            <i class="fa-solid fa-grip-vertical cursor-grab text-[12px] text-muted/60"></i>
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_6c59d3431f_56ce3fb8ca215460.png" alt="" class="h-11 w-16 rounded object-cover">
+            <div class="min-w-0 flex-1"><p class="truncate text-[13px] font-medium">Porsche 911 Carrera S</p><p class="text-[11.5px] text-muted">2021 · 28.400 km</p></div>
+            <p class="text-[13px] font-medium tabular-nums">127.480 €</p>
+          </li>
+          <li class="flex items-center gap-3 rounded-md border border-line bg-white p-2.5 hover:border-ink/20">
+            <i class="fa-solid fa-grip-vertical cursor-grab text-[12px] text-muted/60"></i>
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_82f77015c2_a92ea87496f62da9.png" alt="" class="h-11 w-16 rounded object-cover">
+            <div class="min-w-0 flex-1"><p class="truncate text-[13px] font-medium">BMW M4 Competition</p><p class="text-[11.5px] text-muted">2022 · 15.600 km</p></div>
+            <p class="text-[13px] font-medium tabular-nums">94.350 €</p>
+          </li>
+          <li class="flex items-center gap-3 rounded-md border border-line bg-white p-2.5 hover:border-ink/20">
+            <i class="fa-solid fa-grip-vertical cursor-grab text-[12px] text-muted/60"></i>
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_a4b6830315_1d6515fbe87afec8.png" alt="" class="h-11 w-16 rounded object-cover">
+            <div class="min-w-0 flex-1"><p class="text-[13px] font-medium leading-snug">Porsche 911 Carrera GTS</p><p class="text-[11.5px] text-muted">2021 · 31.200 km</p></div>
+            <p class="text-[13px] font-medium tabular-nums">129.640 €</p>
+          </li>
+        </ul>
+      </div>
+
+      <div id="options" class="divide-y divide-line border-y border-line">
+        <div class="flex items-center justify-between py-3.5">
+          <div><p class="text-[13.5px]">Incluir desglose de costes</p><p class="text-[11.5px] text-muted">Impuestos, transporte y trámites por línea</p></div>
+          <label class="relative inline-flex cursor-pointer items-center"><input id="opt-breakdown" type="checkbox" checked class="peer sr-only"><span class="h-5 w-9 rounded-full bg-line transition peer-checked:bg-forest"></span><span class="absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow transition peer-checked:translate-x-4"></span></label>
+        </div>
+        <div class="flex items-center justify-between py-3.5">
+          <div><p class="text-[13.5px]">Incluir equipamiento</p><p class="text-[11.5px] text-muted">Lista corta de extras destacados</p></div>
+          <label class="relative inline-flex cursor-pointer items-center"><input id="opt-equipment" type="checkbox" checked class="peer sr-only"><span class="h-5 w-9 rounded-full bg-line transition peer-checked:bg-forest"></span><span class="absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow transition peer-checked:translate-x-4"></span></label>
+        </div>
+      </div>
+
+      <div id="intro-field">
+        <div class="flex items-center justify-between"><label class="text-[12px] font-medium text-muted">Mensaje de introducción</label><span id="intro-count" class="text-[11px] text-muted tabular-nums">186 / 400</span></div>
+        <textarea id="intro" maxlength="400" rows="5" class="mt-2 w-full resize-none rounded-md border border-line bg-paper/60 px-3 py-2.5 text-[13px] leading-relaxed focus:outline-none focus:border-forest focus:bg-white">Hola Javier, gracias por confiar en nosotros. Hemos seleccionado tres opciones en Alemania que encajan con lo que buscas. Todos los precios son finales, con el coche matriculado en España.</textarea>
+      </div>
+
+      <div id="validity-field">
+        <label class="text-[12px] font-medium text-muted">Validez del presupuesto</label>
+        <div class="relative mt-2">
+          <select id="validity" class="w-full appearance-none rounded-md border border-line bg-white px-3 py-2.5 text-[13.5px] focus:outline-none focus:border-forest"><option value="3">3 días</option><option value="7" selected>7 días</option><option value="15">15 días</option></select>
+          <i class="fa-solid fa-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-muted"></i>
+        </div>
+        <p id="valid-until" class="mt-1.5 text-[11.5px] text-muted">Válido hasta el 3 de diciembre de 2026</p>
+      </div>
+    </section>
+
+    <section id="preview" class="bg-[#E8E6E0] px-4 sm:px-8 py-8">
+      <div class="mx-auto flex max-w-[640px] items-center justify-between text-[12.5px] text-muted">
+        <span>Vista previa · A4</span>
+        <div class="flex items-center gap-1 rounded-md bg-white/70 p-1">
+          <button id="pg-prev" class="h-7 w-7 rounded hover:bg-white"><i class="fa-solid fa-chevron-left text-[10px]"></i></button>
+          <span id="pg-label" class="px-2 tabular-nums text-ink">Página 1 de 4</span>
+          <button id="pg-next" class="h-7 w-7 rounded hover:bg-white"><i class="fa-solid fa-chevron-right text-[10px]"></i></button>
+          <span class="mx-1 h-4 w-px bg-line"></span>
+          <button id="zoom-out" class="h-7 w-7 rounded hover:bg-white"><i class="fa-solid fa-minus text-[10px]"></i></button>
+          <span id="zoom-label" class="px-1 tabular-nums text-ink">75%</span>
+          <button id="zoom-in" class="h-7 w-7 rounded hover:bg-white"><i class="fa-solid fa-plus text-[10px]"></i></button>
+        </div>
+      </div>
+
+      <div id="pages" class="relative mx-auto mt-6 w-full max-w-[520px] pb-8 pr-8">
+        <div id="page-2-hint" class="absolute inset-0 left-8 top-8 bg-[#FBFAF7] shadow-[0_8px_30px_rgba(0,0,0,0.08)]">
+          <div class="h-full w-full p-[7%] opacity-60">
+            <div class="flex justify-between text-[8px] uppercase tracking-[0.25em] text-muted"><span>LOGO</span><span>Opción 01</span></div>
+            <div class="mt-4 aspect-[2/1] bg-soft"></div>
+          </div>
+        </div>
+        <div id="page-n" class="relative hidden cursor-pointer"></div>
+        <article id="page-1" class="relative aspect-[210/297] cursor-pointer overflow-hidden bg-[#FBFAF7] shadow-[0_18px_50px_rgba(0,0,0,0.14)]">
+          <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_89e2103917_e869dcf6e9b697f7.png" alt="Porsche 911 gris" class="absolute inset-0 h-full w-full object-cover">
+          <div class="absolute left-[8%] top-[6%] text-[12px] font-semibold tracking-[0.42em] text-white">LOGO</div>
+          <div class="absolute right-[8%] top-[6%] text-[9px] uppercase tracking-[0.22em] text-white/85">Nº 2026-1126</div>
+          <div class="absolute inset-x-0 bottom-0 bg-[#FBFAF7] px-[8%] pt-[7%] pb-[8%]">
+            <p class="text-[9px] uppercase tracking-[0.28em] text-forest">Importación desde Alemania</p>
+            <h2 class="mt-3 font-serif text-[34px] sm:text-[40px] leading-[1.02] text-ink">Propuesta de importación</h2>
+            <div class="mt-6 flex items-end justify-between border-t border-line pt-4 text-[10.5px]">
+              <div><p class="text-muted">Preparada para</p><p class="mt-0.5 text-[12px] font-medium text-ink">Javier Martínez</p></div>
+              <div class="text-right"><p class="text-muted">Fecha</p><p id="cover-date" class="mt-0.5 text-[12px] text-ink">26 de noviembre de 2026</p></div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div id="dots" class="mx-auto flex max-w-[520px] justify-center gap-2">
+        <span class="h-1.5 w-5 rounded-full bg-ink"></span><span class="h-1.5 w-1.5 rounded-full bg-ink/25"></span><span class="h-1.5 w-1.5 rounded-full bg-ink/25"></span><span class="h-1.5 w-1.5 rounded-full bg-ink/25"></span>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="assets/pages/dossier.js"></script>
+</body>
+</html>

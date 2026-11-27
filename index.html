@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acceso · LOGO</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/tw.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body class="bg-paper font-sans text-ink antialiased">
+<main id="login" class="grid min-h-screen grid-cols-1 lg:grid-cols-2">
+  <section id="visual" class="relative hidden lg:block overflow-hidden bg-[#141516]">
+    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_ee9d2142c1_f422a66a6aa658a0.png" alt="Porsche 911 gris oscuro en estudio" class="absolute inset-0 h-full w-full object-cover">
+    <p class="absolute bottom-10 left-10 text-[11px] uppercase tracking-[0.25em] text-white/60">Porsche 911 Carrera S · Importado de Múnich</p>
+  </section>
+
+  <section id="form-panel" class="flex flex-col px-6 sm:px-12 lg:px-20 py-10">
+    <div class="text-[15px] font-semibold tracking-[0.4em]">LOGO</div>
+    <div class="flex flex-1 items-center">
+      <form id="login-form" class="w-full max-w-[380px]">
+        <h1 class="font-serif text-[44px] leading-none">Acceso</h1>
+        <p class="mt-3 text-[13.5px] text-muted">Herramienta interna de gestión de solicitudes e importación.</p>
+        <div class="mt-10 space-y-5">
+          <div>
+            <label for="email" class="text-[12.5px] font-medium">Email</label>
+            <input id="email" type="email" placeholder="nombre@empresa.com" class="mt-2 w-full rounded-md border border-line bg-white px-3.5 py-3 text-[14px] placeholder:text-muted/70 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/10">
+          </div>
+          <div>
+            <label for="password" class="text-[12.5px] font-medium">Contraseña</label>
+            <div class="relative mt-2">
+              <input id="password" type="password" placeholder="••••••••" class="w-full rounded-md border border-line bg-white px-3.5 py-3 pr-11 text-[14px] placeholder:text-muted/70 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/10">
+              <button id="toggle-pass" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink"><i class="fa-regular fa-eye text-[13px]"></i></button>
+            </div>
+          </div>
+        </div>
+        <button id="login-btn" type="submit" class="mt-8 w-full rounded-md bg-forest py-3 text-[14px] font-medium text-white hover:bg-forest-dark">Entrar</button>
+        <div class="mt-5 text-center"><a href="#" data-soon="Te enviaremos un enlace para restablecerla (versión final)" class="text-[12.5px] text-muted hover:text-ink underline-offset-4 hover:underline">¿Has olvidado tu contraseña?</a></div>
+      </form>
+    </div>
+    <p class="text-[11.5px] text-muted">Acceso restringido al equipo · v2.4</p>
+  </section>
+</main>
+
+<script>
+// Demo: cualquier email/contraseña entra.
+document.getElementById('toggle-pass').addEventListener('click', (e) => {
+  const p = document.getElementById('password');
+  const show = p.type === 'password';
+  p.type = show ? 'text' : 'password';
+  e.currentTarget.innerHTML = '<i class="fa-regular ' + (show ? 'fa-eye-slash' : 'fa-eye') + ' text-[13px]"></i>';
+});
+document.getElementById('login-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  // Cada inicio de sesión deja la demo como nueva (selección, aprobaciones, dossier)
+  try { Object.keys(localStorage).filter((k) => k.startsWith('nordimport:')).forEach((k) => localStorage.removeItem(k)); } catch (err) { /* sin almacenamiento */ }
+  const b = document.getElementById('login-btn');
+  b.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2 text-[12px]"></i>Entrando…';
+  b.disabled = true;
+  setTimeout(() => { location.href = 'solicitudes.html'; }, 550);
+});
+</script>
+</body>
+</html>
